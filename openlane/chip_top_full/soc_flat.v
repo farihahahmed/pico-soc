@@ -562,13 +562,230 @@ module chip_top_full (
 	spi_miso,
 	spi_sclk,
 	spi_mosi,
-	spi_cs_n
+	spi_cs_n,
+	clk_PU,
+	clk_PD,
+	clk_int_PU,
+	clk_int_PD,
+	rst_n_PU,
+	rst_n_PD,
+	scan_in_PU,
+	scan_in_PD,
+	scan_shift_PU,
+	scan_shift_PD,
+	scan_load_PU,
+	scan_load_PD,
+	scan_i0o1_PU,
+	scan_i0o1_PD,
+	uart_rx_PU,
+	uart_rx_PD,
+	spi_miso_PU,
+	spi_miso_PD,
+	gpio_in_PU,
+	gpio_in_PD,
+	scan_out_OE,
+	scan_out_IE,
+	scan_out_CS,
+	scan_out_SL,
+	scan_out_PU,
+	scan_out_PD,
+	scan_out_PDRV0,
+	scan_out_PDRV1,
+	scan_out_IN,
+	uart_tx_OE,
+	uart_tx_IE,
+	uart_tx_CS,
+	uart_tx_SL,
+	uart_tx_PU,
+	uart_tx_PD,
+	uart_tx_PDRV0,
+	uart_tx_PDRV1,
+	uart_tx_IN,
+	spi_sclk_OE,
+	spi_sclk_IE,
+	spi_sclk_CS,
+	spi_sclk_SL,
+	spi_sclk_PU,
+	spi_sclk_PD,
+	spi_sclk_PDRV0,
+	spi_sclk_PDRV1,
+	spi_sclk_IN,
+	spi_mosi_OE,
+	spi_mosi_IE,
+	spi_mosi_CS,
+	spi_mosi_SL,
+	spi_mosi_PU,
+	spi_mosi_PD,
+	spi_mosi_PDRV0,
+	spi_mosi_PDRV1,
+	spi_mosi_IN,
+	spi_cs_n_OE,
+	spi_cs_n_IE,
+	spi_cs_n_CS,
+	spi_cs_n_SL,
+	spi_cs_n_PU,
+	spi_cs_n_PD,
+	spi_cs_n_PDRV0,
+	spi_cs_n_PDRV1,
+	spi_cs_n_IN,
+	gpio_out_OE,
+	gpio_out_IE,
+	gpio_out_CS,
+	gpio_out_SL,
+	gpio_out_PU,
+	gpio_out_PD,
+	gpio_out_PDRV0,
+	gpio_out_PDRV1,
+	gpio_out_IN
 );
 	parameter signed [31:0] NUM_OUT = 4;
 	parameter signed [31:0] NUM_IN = 2;
 	parameter signed [31:0] CLK_FREQ = 12500000;
 	parameter signed [31:0] BAUD_RATE = 115200;
 	parameter signed [31:0] SPI_CLK_DIV = 2;
+	// ---- Pad control outputs for A45_A def template v8-8 ----
+	output wire clk_PU;
+	output wire clk_PD;
+	output wire clk_int_PU;
+	output wire clk_int_PD;
+	output wire rst_n_PU;
+	output wire rst_n_PD;
+	output wire scan_in_PU;
+	output wire scan_in_PD;
+	output wire scan_shift_PU;
+	output wire scan_shift_PD;
+	output wire scan_load_PU;
+	output wire scan_load_PD;
+	output wire scan_i0o1_PU;
+	output wire scan_i0o1_PD;
+	output wire uart_rx_PU;
+	output wire uart_rx_PD;
+	output wire spi_miso_PU;
+	output wire spi_miso_PD;
+	output wire [1:0] gpio_in_PU;
+	output wire [1:0] gpio_in_PD;
+	output wire scan_out_OE;
+	output wire scan_out_IE;
+	output wire scan_out_CS;
+	output wire scan_out_SL;
+	output wire scan_out_PU;
+	output wire scan_out_PD;
+	output wire scan_out_PDRV0;
+	output wire scan_out_PDRV1;
+	input wire scan_out_IN;
+	output wire uart_tx_OE;
+	output wire uart_tx_IE;
+	output wire uart_tx_CS;
+	output wire uart_tx_SL;
+	output wire uart_tx_PU;
+	output wire uart_tx_PD;
+	output wire uart_tx_PDRV0;
+	output wire uart_tx_PDRV1;
+	input wire uart_tx_IN;
+	output wire spi_sclk_OE;
+	output wire spi_sclk_IE;
+	output wire spi_sclk_CS;
+	output wire spi_sclk_SL;
+	output wire spi_sclk_PU;
+	output wire spi_sclk_PD;
+	output wire spi_sclk_PDRV0;
+	output wire spi_sclk_PDRV1;
+	input wire spi_sclk_IN;
+	output wire spi_mosi_OE;
+	output wire spi_mosi_IE;
+	output wire spi_mosi_CS;
+	output wire spi_mosi_SL;
+	output wire spi_mosi_PU;
+	output wire spi_mosi_PD;
+	output wire spi_mosi_PDRV0;
+	output wire spi_mosi_PDRV1;
+	input wire spi_mosi_IN;
+	output wire spi_cs_n_OE;
+	output wire spi_cs_n_IE;
+	output wire spi_cs_n_CS;
+	output wire spi_cs_n_SL;
+	output wire spi_cs_n_PU;
+	output wire spi_cs_n_PD;
+	output wire spi_cs_n_PDRV0;
+	output wire spi_cs_n_PDRV1;
+	input wire spi_cs_n_IN;
+	output wire [3:0] gpio_out_OE;
+	output wire [3:0] gpio_out_IE;
+	output wire [3:0] gpio_out_CS;
+	output wire [3:0] gpio_out_SL;
+	output wire [3:0] gpio_out_PU;
+	output wire [3:0] gpio_out_PD;
+	output wire [3:0] gpio_out_PDRV0;
+	output wire [3:0] gpio_out_PDRV1;
+	input wire [3:0] gpio_out_IN;
+	assign clk_PU = 1'b0;
+	assign clk_PD = 1'b0;
+	assign clk_int_PU = 1'b0;
+	assign clk_int_PD = 1'b0;
+	assign rst_n_PU = 1'b0;
+	assign rst_n_PD = 1'b0;
+	assign scan_in_PU = 1'b0;
+	assign scan_in_PD = 1'b0;
+	assign scan_shift_PU = 1'b0;
+	assign scan_shift_PD = 1'b0;
+	assign scan_load_PU = 1'b0;
+	assign scan_load_PD = 1'b0;
+	assign scan_i0o1_PU = 1'b0;
+	assign scan_i0o1_PD = 1'b0;
+	assign uart_rx_PU = 1'b0;
+	assign uart_rx_PD = 1'b0;
+	assign spi_miso_PU = 1'b0;
+	assign spi_miso_PD = 1'b0;
+	assign gpio_in_PU = 2'b00;
+	assign gpio_in_PD = 2'b00;
+	assign scan_out_OE = 1'b1;
+	assign scan_out_IE = 1'b0;
+	assign scan_out_CS = 1'b0;
+	assign scan_out_SL = 1'b0;
+	assign scan_out_PU = 1'b0;
+	assign scan_out_PD = 1'b0;
+	assign scan_out_PDRV0 = 1'b1;
+	assign scan_out_PDRV1 = 1'b0;
+	assign uart_tx_OE = 1'b1;
+	assign uart_tx_IE = 1'b0;
+	assign uart_tx_CS = 1'b0;
+	assign uart_tx_SL = 1'b0;
+	assign uart_tx_PU = 1'b0;
+	assign uart_tx_PD = 1'b0;
+	assign uart_tx_PDRV0 = 1'b1;
+	assign uart_tx_PDRV1 = 1'b0;
+	assign spi_sclk_OE = 1'b1;
+	assign spi_sclk_IE = 1'b0;
+	assign spi_sclk_CS = 1'b0;
+	assign spi_sclk_SL = 1'b0;
+	assign spi_sclk_PU = 1'b0;
+	assign spi_sclk_PD = 1'b0;
+	assign spi_sclk_PDRV0 = 1'b1;
+	assign spi_sclk_PDRV1 = 1'b0;
+	assign spi_mosi_OE = 1'b1;
+	assign spi_mosi_IE = 1'b0;
+	assign spi_mosi_CS = 1'b0;
+	assign spi_mosi_SL = 1'b0;
+	assign spi_mosi_PU = 1'b0;
+	assign spi_mosi_PD = 1'b0;
+	assign spi_mosi_PDRV0 = 1'b1;
+	assign spi_mosi_PDRV1 = 1'b0;
+	assign spi_cs_n_OE = 1'b1;
+	assign spi_cs_n_IE = 1'b0;
+	assign spi_cs_n_CS = 1'b0;
+	assign spi_cs_n_SL = 1'b0;
+	assign spi_cs_n_PU = 1'b0;
+	assign spi_cs_n_PD = 1'b0;
+	assign spi_cs_n_PDRV0 = 1'b1;
+	assign spi_cs_n_PDRV1 = 1'b0;
+	assign gpio_out_OE = 4'b1111;
+	assign gpio_out_IE = 4'b0000;
+	assign gpio_out_CS = 4'b0000;
+	assign gpio_out_SL = 4'b0000;
+	assign gpio_out_PU = 4'b0000;
+	assign gpio_out_PD = 4'b0000;
+	assign gpio_out_PDRV0 = 4'b1111;
+	assign gpio_out_PDRV1 = 4'b0000;
 	input wire clk;
 	input wire clk_int;
 	input wire rst_n;
