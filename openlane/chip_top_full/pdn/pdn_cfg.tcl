@@ -33,6 +33,16 @@ if { $::env(PDN_ENABLE_PINS) } {
 }
 define_pdn_grid -name stdcell_grid -starts_with POWER -voltage_domain CORE {*}$arg_list
 
+# Core power ring (A45): stripes extend to it via PDN_EXTEND_TO=core_ring
+if { $::env(PDN_CORE_RING) } {
+    add_pdn_ring \
+        -grid stdcell_grid \
+        -layers "$::env(PDN_VERTICAL_LAYER) $::env(PDN_HORIZONTAL_LAYER)" \
+        -widths "$::env(PDN_CORE_RING_VWIDTH) $::env(PDN_CORE_RING_HWIDTH)" \
+        -spacings "$::env(PDN_CORE_RING_VSPACING) $::env(PDN_CORE_RING_HSPACING)" \
+        -core_offset "$::env(PDN_CORE_RING_VOFFSET) $::env(PDN_CORE_RING_HOFFSET)"
+}
+
 set arg_list [list]
 append_if_equals arg_list PDN_EXTEND_TO "core_ring" -extend_to_core_ring
 append_if_equals arg_list PDN_EXTEND_TO "boundary" -extend_to_boundary
